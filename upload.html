@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BudgetByte | Upload Meal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">BudgetByte Tracker</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="auth.html" id="nav-login">Login / Sign Up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="glass-panel upload-container">
+      <h2>Log Today's Meal 🍲</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+        Fill out the meal collection form below. Once you have submitted your meal details, including any images or videos, click the "Record my Streak" button to update your ranking!
+      </p>
+
+      <!-- Embedded Form -->
+        <!-- Embedded JotForm -->
+    <iframe
+      id="JotFormIFrame-260664060336049"
+      title="Streak Your Dish"
+      onload="window.parent.scrollTo(0,0)"
+      allowtransparency="true"
+      allow="geolocation; microphone; camera; fullscreen; payment"
+      src="https://form.jotform.com/260664060336049"
+      frameborder="0"
+      style="min-width:100%;max-width:100%;height:539px;border:none;"
+      scrolling="no"
+    >
+    </iframe>
+    <script src='https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js'></script>
+    <script>window.jotformEmbedHandler("iframe[id='JotFormIFrame-260664060336049']", "https://form.jotform.com/")</script>
+
+      <div class="streak-actions">
+        <p style="margin-bottom: 1rem; color: var(--text-primary);">Did you finish submitting your meal data?</p>
+        <button id="btn-track-upload" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">
+          Yes, Record my Streak! 🔥
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

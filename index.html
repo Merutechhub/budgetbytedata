@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BudgetByte | Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">BudgetByte</div>
+    <!-- collapse toggle for small screens -->
+    <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="nav-active">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="upload.html" class="btn btn-primary" style="color:white; padding: 0.5rem 1rem;">Upload Meal</a></li>
+        <li><a href="auth.html" id="nav-login">Login / Sign Up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Top grid: Carousel (left) + Stats (right) -->
+    <div class="page-grid">
+
+      <!-- LEFT: Carousel only -->
+      <div class="glass-panel carousel-container">
+        <div class="carousel-track" id="carousel-track"></div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="carousel-prev">&larr;</button>
+          <div class="carousel-indicators" id="carousel-indicators"></div>
+          <button class="carousel-btn" id="carousel-next">&rarr;</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Your Stats -->
+      <aside class="glass-panel sidebar-col">
+        <h3>Your Stats</h3>
+        <hr class="divider">
+        <p class="sub-text">Track your progress and beat your personal best.</p>
+
+        <div class="stat-block">
+          <h4 class="stat-label primary">Current Streak</h4>
+          <h1 id="user-streak-display">-- 🔥</h1>
+        </div>
+
+        <div class="stat-block">
+          <h4 class="stat-label secondary">Total Uploads</h4>
+          <h1 id="user-uploads-display">-- 🍽️</h1>
+        </div>
+
+        <a href="upload.html" class="btn btn-primary block-btn">Log Today's Meal</a>
+        <a href="dashboard.html" class="btn btn-outline block-btn" style="margin-top: 0.75rem;">View Leaderboard</a>
+      </aside>
+
+    </div>
+
+    <!-- Full-width: Discover Meals -->
+    <div class="glass-panel" style="padding: 2rem; margin-top: 2rem;">
+      <h2>Discover Meals 🔥</h2>
+      <p class="sub-text">Explore what top chefs are cooking today. Like and dive into full recipes!</p>
+      <div class="meal-grid" id="meal-grid"></div>
+    </div>
+
+  </main>
+
+
+  <!-- Meal Info Modal -->
+  <div class="modal-overlay" id="meal-modal" style="display:none;">
+    <div class="glass-panel modal-content">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const currentUser = localStorage.getItem('currentUser');
+      if (currentUser) {
+        const users = JSON.parse(localStorage.getItem('users'));
+        const user = users.find(u => u.username === currentUser);
+        if (user) {
+          const currentStreak = window.calculateStreak ? window.calculateStreak(user.uploadDates) : user.streak;
+          document.getElementById('user-streak-display').innerHTML = `${currentStreak} 🔥`;
+          document.getElementById('user-uploads-display').innerHTML = `${user.uploadDates ? user.uploadDates.length : user.uploads} 🍽️`;
+        }
+      }
+
+      // nav toggle logic
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.querySelector('nav');
+      toggle.addEventListener('click', () => {
+        if (nav.classList.contains('show')) {
+          nav.classList.remove('show', 'slide-in');
+          nav.classList.add('slide-out');
+          // remove after animation completes
+          setTimeout(() => nav.classList.remove('slide-out'), 300);
+        } else {
+          nav.classList.add('show', 'slide-in');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

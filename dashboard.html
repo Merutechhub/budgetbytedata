@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BudgetByte | Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">BudgetByte</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html" class="nav-active">Dashboard</a></li>
+        <li><a href="upload.html" class="btn btn-primary" style="color:white; padding:0.5rem 1rem;">Upload Meal</a></li>
+        <li><a href="auth.html" id="nav-login">Login / Sign Up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-grid">
+
+      <!-- LEFT: Leaderboard -->
+      <section class="main-col glass-panel" style="padding: 2rem;">
+        <h2>🏆 Leaderboard</h2>
+        <p class="sub-text">Upload daily meals, build your streak and climb the ranks!</p>
+        <div class="leaderboard" id="leaderboard-list">
+          <div style="text-align:center; color:var(--text-secondary);">Loading ranking data…</div>
+        </div>
+        <!-- meal leaderboard -->
+        <h2 style="margin-top:2rem;">🍽️ Top Meals</h2>
+        <p class="sub-text">Most popular dishes based on combined likes & comments.</p>
+        <div class="leaderboard" id="meal-leaderboard">
+          <div style="text-align:center; color:var(--text-secondary);">Loading meal data…</div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Your Stats Sidebar -->
+      <aside class="glass-panel sidebar-col">
+        <h3>Your Stats</h3>
+        <hr class="divider">
+        <p class="sub-text">Track your progress and beat your personal best.</p>
+
+        <div class="stat-block">
+          <h4 class="stat-label primary">Current Streak</h4>
+          <h1 id="user-streak-display">-- 🔥</h1>
+        </div>
+
+        <div class="stat-block">
+          <h4 class="stat-label secondary">Total Uploads</h4>
+          <h1 id="user-uploads-display">-- 🍽️</h1>
+        </div>
+
+        <a href="upload.html" class="btn btn-primary block-btn">Log Today's Meal</a>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const currentUser = localStorage.getItem('currentUser');
+      if (currentUser) {
+        const users = JSON.parse(localStorage.getItem('users'));
+        const user = users.find(u => u.username === currentUser);
+        if (user) {
+          document.getElementById('user-streak-display').innerHTML = `${user.streak} 🔥`;
+          document.getElementById('user-uploads-display').innerHTML = `${user.uploads} 🍽️`;
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
